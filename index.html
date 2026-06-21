@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>核酸與遺傳 · 光的記憶卡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky-deep:#06243a;
+  --sky-mid:#0d4f72;
+  --sky-haze:#6f96ad;
+  --cloud:#b8d4e0;
+  --beam:#7fe3da;
+  --beam-hot:#c9fff6;
+  --gold:#36c5d4;
+  --gold-deep:#0a9bb0;
+  --ground:#041824;
+  --paper:#eaf2f5;
+  --ink:#06243a;
+  --serif:'Noto Serif TC',serif;
+  --sans:'Noto Sans TC',sans-serif;
+  --display:'Cormorant Garamond',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:var(--sky-deep);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  overflow:hidden;
+}
+.hero__img{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:center 38%;
+  z-index:0;
+}
+.hero__veil{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,
+    rgba(4,24,36,.25) 0%,
+    rgba(4,24,36,.05) 30%,
+    rgba(4,24,36,.5) 68%,
+    rgba(4,24,36,.92) 100%);
+}
+.hero__content{
+  position:relative;z-index:2;
+  padding:0 7vw 9vh;
+  max-width:1100px;
+}
+.hero__eyebrow{
+  font-family:var(--display);
+  font-style:italic;
+  font-size:clamp(1rem,2.6vw,1.5rem);
+  letter-spacing:.04em;
+  color:var(--beam-hot);
+  text-shadow:0 2px 18px rgba(0,0,0,.6);
+  margin-bottom:.6rem;
+  opacity:0;animation:rise 1s .2s ease forwards;
+}
+.hero__title{
+  font-family:var(--serif);
+  font-weight:900;
+  line-height:1.04;
+  font-size:clamp(2.8rem,9vw,6.5rem);
+  color:#fff;
+  text-shadow:0 4px 40px rgba(0,0,0,.55);
+  letter-spacing:-.01em;
+}
+.hero__title .lit{
+  display:block;
+  background:linear-gradient(100deg,var(--beam-hot),var(--gold) 55%,var(--beam) 100%);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+}
+.hero__title span{opacity:0;animation:rise 1.1s ease forwards}
+.hero__title span:nth-child(1){animation-delay:.35s}
+.hero__title span:nth-child(2){animation-delay:.55s}
+.hero__sub{
+  margin-top:1.6rem;
+  font-size:clamp(.95rem,2.2vw,1.15rem);
+  color:var(--cloud);
+  max-width:540px;
+  line-height:1.7;
+  text-shadow:0 2px 14px rgba(0,0,0,.6);
+  opacity:0;animation:rise 1.1s .75s ease forwards;
+}
+.hero__cta{
+  margin-top:2.4rem;
+  display:flex;gap:1rem;flex-wrap:wrap;
+  opacity:0;animation:rise 1.1s .95s ease forwards;
+}
+.btn{
+  font-family:var(--sans);
+  font-weight:700;
+  font-size:1rem;
+  padding:.95em 2em;
+  border:none;border-radius:2px;
+  cursor:pointer;
+  letter-spacing:.04em;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.btn--beam{
+  background:linear-gradient(100deg,var(--gold),var(--beam));
+  color:var(--ground);
+  box-shadow:0 8px 30px rgba(231,183,90,.4);
+}
+.btn--beam:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(231,183,90,.55)}
+.btn--ghost{
+  background:rgba(255,255,255,.08);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.4);
+  backdrop-filter:blur(4px);
+}
+.btn--ghost:hover{background:rgba(255,255,255,.18);transform:translateY(-3px)}
+.hero__scroll{
+  position:absolute;bottom:2rem;left:50%;
+  transform:translateX(-50%);z-index:3;
+  color:var(--cloud);font-size:.7rem;letter-spacing:.3em;
+  writing-mode:vertical-rl;
+  opacity:.7;animation:pulse 2.4s ease-in-out infinite;
+}
+
+/* ============ STATS BAR ============ */
+.meta{
+  background:var(--ground);
+  color:var(--cloud);
+  display:flex;flex-wrap:wrap;
+  justify-content:center;gap:0;
+  border-top:1px solid rgba(231,183,90,.18);
+}
+.meta__item{
+  flex:1;min-width:140px;
+  padding:1.6rem 1rem;text-align:center;
+  border-right:1px solid rgba(255,255,255,.06);
+}
+.meta__item:last-child{border-right:none}
+.meta__num{
+  font-family:var(--display);
+  font-size:2.4rem;font-weight:600;
+  color:var(--gold);line-height:1;
+}
+.meta__lbl{font-size:.78rem;letter-spacing:.12em;margin-top:.4rem;color:var(--sky-haze)}
+
+/* ============ SECTIONS ============ */
+.wrap{max-width:1080px;margin:0 auto;padding:0 7vw}
+.study{background:var(--paper);padding:6rem 0 7rem}
+.sec-head{text-align:center;margin-bottom:3rem}
+.sec-head__tag{
+  font-family:var(--display);font-style:italic;
+  color:var(--gold-deep);font-size:1.3rem;letter-spacing:.05em;
+}
+.sec-head__h{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(2rem,5vw,3rem);
+  color:var(--ink);margin-top:.3rem;
+}
+.sec-head__p{color:#5a6a7d;margin-top:.9rem;font-size:1rem;line-height:1.7}
+
+/* deck controls */
+.deck-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:1.4rem;flex-wrap:wrap;gap:1rem;
+}
+.deck-progress{font-size:.9rem;color:#5a6a7d;font-weight:500}
+.deck-progress b{color:var(--gold-deep);font-weight:700}
+.shuffle{
+  background:none;border:1px solid #c2ccd6;border-radius:2px;
+  padding:.55em 1.2em;font-family:var(--sans);font-weight:500;
+  color:var(--ink);cursor:pointer;font-size:.85rem;transition:.2s;
+}
+.shuffle:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* flashcard */
+.card-stage{perspective:1600px;margin:0 auto;max-width:720px}
+.flashcard{
+  position:relative;width:100%;min-height:320px;
+  cursor:pointer;transform-style:preserve-3d;
+  transition:transform .6s cubic-bezier(.4,.2,.2,1);
+}
+.flashcard.flipped{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:6px;padding:3rem 2.6rem;
+  display:flex;flex-direction:column;justify-content:center;
+  box-shadow:0 24px 60px rgba(27,42,63,.18);
+}
+.face--q{
+  background:linear-gradient(165deg,#fff 0%,#f0f4f8 100%);
+  border:1px solid #dfe6ee;
+}
+.face--a{
+  background:linear-gradient(165deg,var(--sky-mid),var(--sky-deep));
+  color:#fff;transform:rotateY(180deg);
+  border:1px solid var(--gold-deep);
+}
+.face__role{
+  font-family:var(--display);font-style:italic;font-size:1.1rem;
+  letter-spacing:.05em;margin-bottom:1.2rem;
+}
+.face--q .face__role{color:var(--gold-deep)}
+.face--a .face__role{color:var(--beam)}
+.face__text{
+  font-family:var(--serif);font-weight:500;
+  font-size:clamp(1.15rem,3vw,1.6rem);line-height:1.6;
+}
+.face__hint{
+  margin-top:auto;padding-top:1.6rem;
+  font-size:.78rem;letter-spacing:.15em;opacity:.5;
+}
+.deck-nav{display:flex;justify-content:center;gap:1rem;margin-top:1.8rem}
+.nav-btn{
+  width:54px;height:54px;border-radius:50%;
+  border:1px solid #c2ccd6;background:#fff;
+  font-size:1.3rem;color:var(--ink);cursor:pointer;
+  display:grid;place-items:center;transition:.2s;
+}
+.nav-btn:hover{background:var(--gold);border-color:var(--gold);color:#fff;transform:scale(1.08)}
+
+/* ============ CHALLENGE ============ */
+.challenge{
+  background:var(--sky-deep);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%,rgba(244,227,184,.18),transparent 60%);
+  color:#fff;padding:6rem 0 7rem;position:relative;overflow:hidden;
+}
+.challenge .sec-head__h{color:#fff}
+.challenge .sec-head__tag{color:var(--beam)}
+.challenge .sec-head__p{color:var(--sky-haze)}
+
+.arena{
+  max-width:760px;margin:0 auto;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:10px;padding:2.4rem 2rem;
+  backdrop-filter:blur(6px);
+}
+/* HUD */
+.hud{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.6rem;gap:1rem;flex-wrap:wrap}
+.lives{display:flex;gap:.4rem;font-size:1.5rem}
+.life{filter:drop-shadow(0 0 6px rgba(231,183,90,.6));transition:.3s}
+.life.lost{opacity:.18;filter:grayscale(1)}
+.hud__score{font-family:var(--display);font-size:1.1rem;color:var(--beam)}
+.hud__score b{font-size:1.8rem;font-weight:600}
+.streak{font-size:.85rem;color:var(--gold);font-weight:700;letter-spacing:.05em}
+
+/* timer */
+.timer-track{height:6px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden;margin-bottom:1.8rem}
+.timer-fill{height:100%;width:100%;background:linear-gradient(90deg,var(--beam),var(--gold));transition:width .1s linear}
+.timer-fill.danger{background:linear-gradient(90deg,#ff8a5c,#ff4d4d)}
+
+.q-box{
+  font-family:var(--serif);font-weight:500;
+  font-size:clamp(1.1rem,2.8vw,1.5rem);line-height:1.6;
+  text-align:center;min-height:90px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:1.8rem;
+}
+.opts{display:grid;gap:.9rem}
+.opt{
+  font-family:var(--sans);font-weight:500;font-size:1rem;
+  text-align:left;padding:1.05em 1.4em;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:4px;color:#eef2f6;cursor:pointer;
+  transition:.18s;line-height:1.5;
+}
+.opt:hover:not(:disabled){background:rgba(231,183,90,.14);border-color:var(--gold);transform:translateX(4px)}
+.opt:disabled{cursor:default}
+.opt.correct{background:rgba(90,200,120,.22);border-color:#5ac878;color:#d4ffd4}
+.opt.wrong{background:rgba(255,90,90,.2);border-color:#ff6464;color:#ffd4d4}
+
+/* start / end screens */
+.screen{text-align:center;padding:1rem 0}
+.screen__big{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(2rem,6vw,3.4rem);margin-bottom:1rem;
+}
+.win-glow{background:linear-gradient(100deg,var(--beam-hot),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lose-dim{color:var(--sky-haze)}
+.screen__stat{font-size:1.1rem;color:var(--cloud);margin-bottom:.4rem}
+.screen__stat b{color:var(--beam);font-size:1.4rem;font-family:var(--display)}
+.screen__p{color:var(--sky-haze);margin:1.2rem 0 2rem;line-height:1.7}
+.sound-toggle{
+  position:absolute;top:1.4rem;right:1.4rem;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);
+  color:#fff;width:42px;height:42px;border-radius:50%;
+  cursor:pointer;font-size:1.1rem;z-index:5;transition:.2s;
+}
+.sound-toggle:hover{background:rgba(255,255,255,.16)}
+
+.toast{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.6);
+  font-family:var(--serif);font-weight:900;font-size:clamp(2.5rem,9vw,5rem);
+  pointer-events:none;opacity:0;z-index:100;
+  text-shadow:0 4px 30px rgba(0,0,0,.5);
+}
+.toast.show{animation:burst .9s ease forwards}
+.toast.good{color:var(--beam-hot)}
+.toast.bad{color:#ff7a7a}
+
+/* footer */
+.foot{background:var(--ground);color:var(--sky-haze);text-align:center;padding:3rem 1rem;font-size:.85rem;line-height:1.8}
+.foot a{color:var(--gold);text-decoration:none}
+
+/* animations */
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:.7}50%{opacity:.25}}
+@keyframes burst{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}
+  25%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}
+  70%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-65%) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .hero__eyebrow,.hero__title span,.hero__sub,.hero__cta{opacity:1}
+}
+@media(max-width:560px){
+  .face{padding:2.2rem 1.6rem}
+  .arena{padding:1.8rem 1.2rem}
+  .meta__item{min-width:50%}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <img class="hero__img" src="hero.jpg" alt="水族館中悠游的鯨鯊與魚群">
+  <div class="hero__veil"></div>
+  <div class="hero__content">
+    <p class="hero__eyebrow">生物 · 核酸與遺傳</p>
+    <h1 class="hero__title">
+      <span>讓記憶</span>
+      <span class="lit">沉入深藍水中</span>
+    </h1>
+    <p class="hero__sub">從米歇爾的核素到 PCR 與電泳，81 張閃卡帶你潛入 DNA 的構造、複製、轉錄與轉譯。翻開、記住、再用一場限時挑戰證明你已掌握。</p>
+    <div class="hero__cta">
+      <a href="#study" class="btn btn--beam">開始背誦</a>
+      <a href="#challenge" class="btn btn--ghost">直接挑戰 →</a>
+    </div>
+  </div>
+  <div class="hero__scroll">SCROLL</div>
+</header>
+
+<!-- META -->
+<section class="meta">
+  <div class="meta__item"><div class="meta__num">81</div><div class="meta__lbl">張閃卡</div></div>
+  <div class="meta__item"><div class="meta__num">DNA</div><div class="meta__lbl">構造 · 複製</div></div>
+  <div class="meta__item"><div class="meta__num">PCR</div><div class="meta__lbl">放大 · 電泳</div></div>
+  <div class="meta__item"><div class="meta__num">3♥</div><div class="meta__lbl">闖關挑戰</div></div>
+</section>
+
+<!-- STUDY -->
+<section class="study" id="study">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-head__tag">一張一張，慢慢來</p>
+      <h2 class="sec-head__h">閃卡背誦</h2>
+      <p class="sec-head__p">點卡片翻面看答案，用左右鍵或下方按鈕換卡。先把整副走過一遍，再去挑戰。</p>
+    </div>
+
+    <div class="deck-bar">
+      <div class="deck-progress">第 <b id="cardIdx">1</b> / <span id="cardTotal">81</span> 張</div>
+      <button class="shuffle" id="shuffleBtn">↻ 洗牌</button>
+    </div>
+
+    <div class="card-stage">
+      <div class="flashcard" id="flashcard">
+        <div class="face face--q">
+          <div class="face__role">問題</div>
+          <div class="face__text" id="qText"></div>
+          <div class="face__hint">點一下翻面 · TAP TO FLIP</div>
+        </div>
+        <div class="face face--a">
+          <div class="face__role">答案</div>
+          <div class="face__text" id="aText"></div>
+          <div class="face__hint">點一下翻回 · TAP TO FLIP</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="deck-nav">
+      <button class="nav-btn" id="prevBtn" aria-label="上一張">‹</button>
+      <button class="nav-btn" id="flipBtn" aria-label="翻面">⤿</button>
+      <button class="nav-btn" id="nextBtn" aria-label="下一張">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- CHALLENGE -->
+<section class="challenge" id="challenge">
+  <button class="sound-toggle" id="soundToggle" aria-label="切換音效">🔊</button>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-head__tag">證明你記住了</p>
+      <h2 class="sec-head__h">限時闖關挑戰</h2>
+      <p class="sec-head__p">每題四選一，限時 15 秒。連續答對累積氣勢，答錯或超時扣一條命。三條命用完就出局——撐到 10 題全對，潛入最深的水。</p>
+    </div>
+
+    <div class="arena" id="arena">
+      <!-- start screen injected -->
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  以附圖水族館鯨鯊照片為主視覺 · 81 張核酸與遺傳閃卡 · 限時闖關<br>
+  <span style="opacity:.6">音效由 Web Audio 即時合成 · 可在右上角開關</span>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ====== DATA ====== */
+const CARDS = [{"q": "十九世紀中期，從細胞核中分離出「核素」（現稱核酸）的瑞士科學家為何？", "a": "米歇爾（Miescher）。"}, {"q": "在真核生物中，除細胞核外，還有哪些胞器含有核酸？", "a": "粒線體與葉綠體。"}, {"q": "早期科學家因蛋白質的基本單位有 $20$ 種，而 DNA 僅有 $4$ 種，故傾向認為何者才是遺傳物質？", "a": "蛋白質。"}, {"q": "比較 DNA 與蛋白質的穩定性，何者較易受高溫或酸鹼影響而變性？", "a": "蛋白質。"}, {"q": "DNA 的基本組成單位稱為 _____。", "a": "核苷酸。"}, {"q": "組成一個核苷酸的三個主要化學基團為何？", "a": "磷酸基、五碳醣、含氮鹼基。"}, {"q": "DNA 與 RNA 在五碳醣結構上的主要差異為何？", "a": "DNA 使用去氧核糖，RNA 使用核糖。"}, {"q": "DNA 中特有的含氮鹼基（Base）為何？", "a": "胸腺嘧啶（$T$）。"}, {"q": "RNA 中特有的含氮鹼基（Base）為何？", "a": "尿嘧啶（$U$）。"}, {"q": "DNA 分子中，腺嘌呤（$A$）必然與何種鹼基配對？", "a": "胸腺嘧啶（$T$）。"}, {"q": "根據查加夫法則（Chargaff's rules），雙股 DNA 中的嘌呤總數（$A+G$）應等於 _____。", "a": "嘧啶總數（$T+C$）。"}, {"q": "於 $1953$ 年提出 DNA 雙股螺旋構造模型的兩位科學家為何？", "a": "華生（Watson）與克里克（Crick）。"}, {"q": "DNA 雙股螺旋構造中，位於外側支撐結構的「骨架」是由哪兩種物質交替連結而成？", "a": "磷酸基與去氧核糖。"}, {"q": "若一段 DNA 序列為 $5'-AGCT-3'$，其互補股序列應為何？", "a": "$3'-TCGA-5'$。"}, {"q": "DNA 複製發生在真核細胞的哪一個構造中？", "a": "細胞核。"}, {"q": "DNA 複製時，原有的兩股 DNA 均作為模板，這種複製方式稱為 _____。", "a": "半保留複製。"}, {"q": "在 DNA 複製過程中，負責合成新股 DNA 的主要酵素為何？", "a": "DNA 聚合酶。"}, {"q": "分子生物學中，描述遺傳訊息由 DNA 傳遞至 RNA，再傳遞至蛋白質的過程稱為 _____。", "a": "中心法則（Central Dogma）。"}, {"q": "遺傳訊息由 DNA 轉移到 RNA 的過程稱為 _____。", "a": "轉錄。"}, {"q": "轉錄過程主要發生在真核細胞的哪一個部位？", "a": "細胞核。"}, {"q": "轉錄時，細胞會利用哪一種酵素來合成 RNA？", "a": "RNA 聚合酶。"}, {"q": "轉錄過程中，DNA 雙股中會有幾股被作為模板來合成 RNA？", "a": "僅其中一股。"}, {"q": "將 RNA 上的訊息轉換為蛋白質中胺基酸序列的過程稱為 _____。", "a": "轉譯。"}, {"q": "轉譯過程發生的主要場所為何？", "a": "細胞質（核糖體）。"}, {"q": "在轉譯過程中，每幾個核苷酸的序列可決定一種胺基酸？", "a": "$3$ 個。"}, {"q": "若某 DNA 分子含有 $600$ 個去氧核糖，則該分子共有多少個核苷酸？", "a": "$600$ 個。"}, {"q": "承上題，若此 DNA 分子含有 $180$ 個 $A$，則其 $C$ 的數量應為多少？", "a": "$120$ 個（計算過程：$600 / 2 - 180 = 120$）。"}, {"q": "環境因素（如溫度、酸鹼）對生物性狀的表現是否具有影響力？", "a": "是。"}, {"q": "喜馬拉雅兔的末端毛色在低溫下變黑，這是環境與 _____ 共同作用的結果。", "a": "基因。"}, {"q": "DNA 放大技術中，為了針對特定片段進行複製，必須先設計並加入的一對短片段 DNA 稱為 _____。", "a": "引子（Primer）。"}, {"q": "PCR 技術中使用之 $Taq$ 聚合酶，其最大的特性為何？", "a": "耐高溫（源自水生嗜熱菌）。"}, {"q": "在 DNA 放大過程中，使 DNA 雙股解開的主要手段為何？", "a": "升溫（加熱）。"}, {"q": "DNA 電泳分析中，DNA 片段會往電極的哪一端移動？", "a": "正極。"}, {"q": "DNA 片段在電泳膠體中移動的速度主要與該片段的哪一項特性有關？", "a": "片段長度（大小）。"}, {"q": "在電泳結果中，移動距離較遠（較靠近正極）的 DNA 片段，其長度較長還是較短？", "a": "較短。"}, {"q": "重組 DNA 技術中，利用 PCR 放大目標基因的主要目的為何？", "a": "增加目標基因數量，以提高重組 DNA 成功的機率。"}, {"q": "在「奇異果 DNA 粗萃取」實驗中，加入清潔劑的主要作用為何？", "a": "破壞細胞膜與核膜（溶解脂質）。"}, {"q": "DNA 粗萃取實驗中，加入高濃度食鹽水的主要目的為何？", "a": "使 DNA 溶解於食鹽水中（與蛋白質分離）。"}, {"q": "DNA 粗萃取實驗最後加入冰冷 $95\\%$ 酒精的作用為何？", "a": "使 DNA 析出（因 DNA 不溶於酒精）。"}, {"q": "梅瑟生與史塔爾實驗中，利用何種物理性質的不同來區分不同含氮同位素標記的 DNA？", "a": "密度（利用離心方式區分）。"}, {"q": "若將原本生長在 $^{15}N$ 培養基的細菌轉移至 $^{14}N$ 培養基，分裂一次後所得的 DNA 離心帶應位於何處？", "a": "中帶（$^{14}N/^{15}N$ 混合型）。"}, {"q": "承上題，若該細菌繼續在 $^{14}N$ 培養基中分裂第二次，則離心管中會出現哪幾條帶？", "a": "輕帶（$^{14}N/^{14}N$）與中帶（$^{14}N/^{15}N$）。"}, {"q": "人類的胰腺細胞與口腔皮膜細胞中的 DNA 序列是否相同？", "a": "相同（皆源自受精卵的發育）。"}, {"q": "不同組織細胞（如胰腺與口腔細胞）表現出的蛋白質不同，主要原因為何？", "a": "基因選擇性表現（表現的 RNA 不同）。"}, {"q": "若一單股 DNA 共有 $500$ 個核苷酸，且含 $150$ 個 $A$ 與 $150$ 個 $G$，其互補股的 $T$ 含量應為多少？", "a": "$150$ 個。"}, {"q": "承上題，此單股 DNA 轉錄出的 RNA 分子共有多少個磷酸基？", "a": "$500$ 個。"}, {"q": "在 PCR 反應中，每個循環結束後，目標 DNA 片段的數量會增加為原本的幾倍？", "a": "$2$ 倍。"}, {"q": "若某 DNA 分子由 $300$ 個核苷酸組成（雙股），則轉錄出的 RNA 長度為多少核苷酸？", "a": "$150$ 個。"}, {"q": "在中心法則中，哪一個步驟涉及將核苷酸序列轉換為胺基酸序列？", "a": "轉譯。"}, {"q": "為什麼 DNA 帶負電？", "a": "因為組成核苷酸的磷酸基帶負電。"}, {"q": "在 PCR 的「引子結合」步驟中，環境溫度應該調升還是調降？", "a": "調降（降溫使引子與特定片段配對）。"}, {"q": "若電泳圖譜中，DNA 片段位置介於 $400$ 與 $500$ 鹼基對標誌之間，則估計長度約為何？", "a": "$450$ 鹼基對（$bp$）。"}, {"q": "在 DNA 粗萃取中，加入鳳梨汁或木瓜酵素的目的為何？", "a": "分解與 DNA 結合的蛋白質。"}, {"q": "真核細胞中，DNA 複製與轉錄均發生在細胞核內，這兩者共用的模板物質為何？", "a": "DNA。"}, {"q": "組成蛋白質的基本單位是胺基酸，而組成核酸的基本單位是 _____。", "a": "核苷酸。"}, {"q": "DNA 雙螺旋中，$C$ 與 $G$ 之間的配對關係稱為 _____。", "a": "互補鹼基配對。"}, {"q": "中心法則的順序為：$DNA \\rightarrow$ _____ $\\rightarrow$ 蛋白質。", "a": "RNA。"}, {"q": "在轉錄過程中，作為產物的單股 RNA 序列是與 DNA 的模板股相同還是互補？", "a": "互補。"}, {"q": "若某生物 DNA 中 $A$ 佔 $30\\%$，則根據查加夫法則，$G$ 應佔多少百分比？", "a": "$20\\%$（計算：$50\\% - 30\\% = 20\\%$）。"}, {"q": "DNA 複製需要 $4$ 種去氧核糖核苷酸，轉錄則需要 $4$ 種 _____。", "a": "核糖核苷酸。"}, {"q": "在轉錄時，若 DNA 模板股序列為 $3'-TACG-5'$，則 RNA 序列為何？", "a": "$5'-AUGC-3'$。"}, {"q": "原核生物（如大腸桿菌）的 DNA 複製發生在何處？", "a": "細胞質。"}, {"q": "DNA 雙股螺旋的直徑在分子各處是否均勻？", "a": "是（因嘌呤恆與嘧啶配對）。"}, {"q": "核糖核苷酸與去氧核糖核苷酸在結構上的主要差異位於五碳醣的第幾個碳原子？", "a": "第 $2$ 個碳原子（去氧核糖少一個氧原子）。"}, {"q": "比較 DNA 複製與轉錄，何者會將整分子 DNA 進行讀取？", "a": "DNA 複製。"}, {"q": "轉譯過程中，負責將訊息帶到核糖體上的 RNA 稱為 _____。", "a": "$mRNA$（訊息 RNA）。"}, {"q": "在 DNA 構造中，兩股之間的鹼基是以何種化學鍵結合？", "a": "氫鍵。"}, {"q": "若環境因子導致基因表現改變，但 DNA 序列本身未變，這種現象是否屬於傳統意義上的突變？", "a": "否。"}, {"q": "在「中心法則」中，訊息流向通常是單向的，從核酸流向 _____。", "a": "蛋白質。"}, {"q": "DNA 粗萃取中，研磨奇異果肉的主要目的是什麼？", "a": "打破細胞壁以利胞內物質釋出。"}, {"q": "電泳中 DNA 的移動方向是從電負極往 _____ 移動。", "a": "電正極。"}, {"q": "若 DNA 分子中 $C$ 的含量為 $200$ 個，則 $G$ 的含量必定為多少？", "a": "$200$ 個。"}, {"q": "華生與克里克建立模型時，參考了哪位女性科學家的 X 光繞射照片？", "a": "富蘭克林（Franklin）。"}, {"q": "一個 DNA 雙螺旋分子中，五碳醣的總數是否等於磷酸基的總數？", "a": "是。"}, {"q": "在轉譯中，負責決定蛋白質長度的特定核苷酸序列稱為 _____。", "a": "終止密碼子。"}, {"q": "PCR 技術循環三次後，單股 DNA 的總數會變成初值的幾倍？", "a": "$8$ 倍（$2^{3}$）。"}, {"q": "DNA 雙股螺旋的兩股方向是相同還是反向平行？", "a": "反向平行。"}, {"q": "在 DNA 分子中，去氧核糖與鹼基連接的位置是固定的嗎？", "a": "是。"}, {"q": "核苷酸之間的鍵結是發生在一個核苷酸的磷酸基與另一個核苷酸的 _____ 之間。", "a": "五碳醣。"}, {"q": "比較真核細胞的轉錄與轉譯，哪一個步驟產生的產物是多胜肽鏈？", "a": "轉譯。"}, {"q": "若要鑑定盜獵者的肉品是否含有保育類動物，可利用 DNA 放大技術配合哪種技術進行比對？", "a": "DNA 電泳（或 DNA 序列比對）。"}];
+
+/* ====== STUDY DECK ====== */
+let order = CARDS.map((_,i)=>i);
+let pos = 0;
+const fc=document.getElementById('flashcard');
+const qText=document.getElementById('qText');
+const aText=document.getElementById('aText');
+const idxEl=document.getElementById('cardIdx');
+document.getElementById('cardTotal').textContent=CARDS.length;
+
+function clean(s){return s;} // math kept as-is plain text
+function renderCard(){
+  const c=CARDS[order[pos]];
+  qText.textContent=c.q;
+  aText.textContent=c.a;
+  fc.classList.remove('flipped');
+  idxEl.textContent=pos+1;
+}
+function flip(){fc.classList.toggle('flipped');}
+function next(){pos=(pos+1)%CARDS.length;renderCard();}
+function prev(){pos=(pos-1+CARDS.length)%CARDS.length;renderCard();}
+function shuffleDeck(){
+  for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+  pos=0;renderCard();
+}
+fc.addEventListener('click',flip);
+document.getElementById('flipBtn').addEventListener('click',e=>{e.stopPropagation();flip();});
+document.getElementById('nextBtn').addEventListener('click',next);
+document.getElementById('prevBtn').addEventListener('click',prev);
+document.getElementById('shuffleBtn').addEventListener('click',shuffleDeck);
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')next();
+  if(e.key==='ArrowLeft')prev();
+  if(e.key===' '&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();flip();}
+});
+renderCard();
+
+/* ====== SOUND (Web Audio synth) ====== */
+let soundOn=true;
+let actx=null;
+function AC(){if(!actx){actx=new (window.AudioContext||window.webkitAudioContext)();}return actx;}
+function tone(freq,start,dur,type='sine',vol=.25){
+  const ctx=AC();const t=ctx.currentTime+start;
+  const o=ctx.createOscillator(),g=ctx.createGain();
+  o.type=type;o.frequency.setValueAtTime(freq,t);
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(vol,t+.012);
+  g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g);g.connect(ctx.destination);
+  o.start(t);o.stop(t+dur+.02);
+}
+function sweep(f1,f2,start,dur,type='sawtooth',vol=.2){
+  const ctx=AC();const t=ctx.currentTime+start;
+  const o=ctx.createOscillator(),g=ctx.createGain();
+  o.type=type;o.frequency.setValueAtTime(f1,t);
+  o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  g.gain.setValueAtTime(vol,t);
+  g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g);g.connect(ctx.destination);
+  o.start(t);o.stop(t+dur+.02);
+}
+const SFX={
+  correct(){if(!soundOn)return;tone(660,0,.12,'triangle',.3);tone(880,.08,.16,'triangle',.3);},
+  wrong(){if(!soundOn)return;sweep(300,90,0,.4,'sawtooth',.25);},
+  tick(){if(!soundOn)return;tone(1200,0,.04,'square',.06);},
+  win(){if(!soundOn)return;[523,659,784,1046,1318].forEach((f,i)=>tone(f,i*.13,.5,'triangle',.3));tone(1568,.65,.9,'sine',.25);},
+  lose(){if(!soundOn)return;[392,330,294,196].forEach((f,i)=>tone(f,i*.18,.5,'sawtooth',.28));},
+  start(){if(!soundOn)return;tone(440,0,.1,'sine',.2);tone(660,.1,.18,'sine',.2);}
+};
+document.getElementById('soundToggle').addEventListener('click',()=>{
+  soundOn=!soundOn;
+  document.getElementById('soundToggle').textContent=soundOn?'🔊':'🔇';
+  if(soundOn)SFX.start();
+});
+
+/* ====== TOAST ====== */
+const toastEl=document.getElementById('toast');
+function toast(txt,kind){
+  toastEl.textContent=txt;
+  toastEl.className='toast '+kind;
+  void toastEl.offsetWidth;
+  toastEl.classList.add('show');
+}
+
+/* ====== CHALLENGE GAME ====== */
+const arena=document.getElementById('arena');
+const TOTAL_Q=10, LIVES=3, TIME=15;
+let game=null;
+
+function startScreen(){
+  arena.innerHTML=`
+    <div class="screen">
+      <div class="screen__big">準備好了嗎？</div>
+      <p class="screen__p">10 道題，每題 15 秒，3 條命。<br>答對累積連勝，全對潛入最深的水。</p>
+      <button class="btn btn--beam" id="goBtn">潛入第一道題 →</button>
+    </div>`;
+  document.getElementById('goBtn').addEventListener('click',()=>{AC();SFX.start();beginGame();});
+}
+
+function beginGame(){
+  game={qs:pickQuestions(TOTAL_Q),i:0,lives:LIVES,score:0,streak:0,best:0,timer:null,timeLeft:TIME};
+  renderQuestion();
+}
+
+function pickQuestions(n){
+  const idx=CARDS.map((_,i)=>i);
+  for(let i=idx.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]];}
+  return idx.slice(0,n).map(qi=>{
+    const correct=CARDS[qi].a;
+    const pool=CARDS.filter((_,k)=>k!==qi);
+    const distract=[];
+    const used=new Set();
+    while(distract.length<3&&pool.length){
+      const r=Math.floor(Math.random()*pool.length);
+      const a=pool[r].a;
+      if(!used.has(a)&&a!==correct){used.add(a);distract.push(a);}
+      else pool.splice(r,1);
+    }
+    const opts=[correct,...distract];
+    for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]];}
+    return {q:CARDS[qi].q,correct,opts};
+  });
+}
+
+function renderHUD(){
+  let hearts='';
+  for(let i=0;i<LIVES;i++)hearts+=`<span class="life ${i<game.lives?'':'lost'}">♥</span>`;
+  return `<div class="hud">
+    <div class="lives">${hearts}</div>
+    <div class="streak">${game.streak>1?'🔥 連勝 ×'+game.streak:''}</div>
+    <div class="hud__score">分數 <b>${game.score}</b></div>
+  </div>`;
+}
+
+function renderQuestion(){
+  const q=game.qs[game.i];
+  arena.innerHTML=`
+    ${renderHUD()}
+    <div class="timer-track"><div class="timer-fill" id="tFill"></div></div>
+    <div style="text-align:center;font-size:.8rem;letter-spacing:.15em;color:var(--sky-haze);margin-bottom:.8rem">第 ${game.i+1} / ${TOTAL_Q} 題</div>
+    <div class="q-box">${q.q}</div>
+    <div class="opts" id="opts"></div>`;
+  const optsEl=document.getElementById('opts');
+  q.opts.forEach(o=>{
+    const b=document.createElement('button');
+    b.className='opt';b.textContent=o;
+    b.addEventListener('click',()=>answer(b,o));
+    optsEl.appendChild(b);
+  });
+  startTimer();
+}
+
+function startTimer(){
+  game.timeLeft=TIME;
+  const fill=document.getElementById('tFill');
+  clearInterval(game.timer);
+  let last=Math.ceil(game.timeLeft);
+  game.timer=setInterval(()=>{
+    game.timeLeft-=0.1;
+    const pct=Math.max(0,game.timeLeft/TIME*100);
+    fill.style.width=pct+'%';
+    fill.classList.toggle('danger',game.timeLeft<=5);
+    const cur=Math.ceil(game.timeLeft);
+    if(cur!==last&&cur<=5&&cur>0){last=cur;SFX.tick();}
+    if(game.timeLeft<=0){clearInterval(game.timer);timeOut();}
+  },100);
+}
+
+function lockOpts(){document.querySelectorAll('.opt').forEach(b=>b.disabled=true);}
+
+function answer(btn,choice){
+  clearInterval(game.timer);
+  lockOpts();
+  const q=game.qs[game.i];
+  if(choice===q.correct){
+    btn.classList.add('correct');
+    game.streak++;game.best=Math.max(game.best,game.streak);
+    game.score+=100+Math.max(0,Math.round(game.timeLeft*10))+(game.streak-1)*20;
+    SFX.correct();
+    toast(game.streak>=3?'連勝！':'答對！','good');
+    setTimeout(advance,950);
+  }else{
+    btn.classList.add('wrong');
+    document.querySelectorAll('.opt').forEach(b=>{if(b.textContent===q.correct)b.classList.add('correct');});
+    loseLife('答錯');
+  }
+}
+
+function timeOut(){
+  lockOpts();
+  const q=game.qs[game.i];
+  document.querySelectorAll('.opt').forEach(b=>{if(b.textContent===q.correct)b.classList.add('correct');});
+  loseLife('超時');
+}
+
+function loseLife(reason){
+  game.streak=0;
+  game.lives--;
+  SFX.wrong();
+  toast(reason,'bad');
+  document.querySelectorAll('.life')[game.lives]?.classList.add('lost');
+  if(game.lives<=0){setTimeout(()=>endGame(false),1100);}
+  else{setTimeout(advance,1300);}
+}
+
+function advance(){
+  game.i++;
+  if(game.i>=TOTAL_Q){endGame(true);return;}
+  renderQuestion();
+}
+
+function endGame(won){
+  clearInterval(game.timer);
+  if(won){SFX.win();toast('過關！','good');}
+  else{SFX.lose();toast('出局','bad');}
+  setTimeout(()=>{
+    arena.innerHTML=`
+      <div class="screen">
+        <div class="screen__big ${won?'win-glow':'lose-dim'}">${won?'你潛到了最深處 🐳':'水流把你帶回 🌊'}</div>
+        <p class="screen__stat">最終分數 <b>${game.score}</b></p>
+        <p class="screen__stat">最佳連勝 <b>${game.best}</b> · 剩餘 <b>${Math.max(0,game.lives)}</b> 命</p>
+        <p class="screen__p">${won?'你撐過了全部十道題，恭喜掌握核酸與遺傳。要不要再洗一副新題挑戰更高分？':'別灰心——回去翻幾張閃卡，再回來潛得更深。'}</p>
+        <button class="btn btn--beam" id="againBtn">${won?'再來一局 →':'重新挑戰 →'}</button>
+      </div>`;
+    document.getElementById('againBtn').addEventListener('click',beginGame);
+  },won?1400:1300);
+}
+
+startScreen();
+</script>
+</body>
+</html>
